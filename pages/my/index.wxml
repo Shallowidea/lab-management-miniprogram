@@ -1,0 +1,90 @@
+<!-- pages/my/index.wxml -->
+<van-toast id="van-toast" />
+<view class="container">
+
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-header">
+      <!-- 头像 -->
+      <view class="avatar-wrap">
+        <image
+          wx:if="{{ userInfo.avatarUrl }}"
+          class="avatar"
+          src="{{ userInfo.avatarUrl }}"
+          mode="aspectFill"
+        />
+        <view wx:else class="avatar-placeholder">
+          <text class="avatar-text">{{ avatarText }}</text>
+        </view>
+      </view>
+      <!-- 信息 -->
+      <view class="user-info">
+        <view class="user-name">{{ userInfo.real_name || userInfo.nick || '未登录' }}</view>
+        <view class="user-nick" wx:if="{{ userInfo.real_name }}">@{{ userInfo.nick }}</view>
+        <view class="user-role">
+          <van-tag type="{{ isAdmin ? 'primary' : 'default' }}" size="medium" bindtap="openRoleActions">
+            {{ isAdmin ? '管理员' : '普通成员' }}
+          </van-tag>
+        </view>
+      </view>
+      <view class="edit-btn" bindtap="goProfile">
+        <van-icon name="edit" size="18px" color="#3B82F6" />
+      </view>
+    </view>
+
+    <!-- 统计 -->
+    <view class="stats-row">
+      <view class="stat-item" bindtap="goMyRecord">
+        <view class="stat-num">{{ myApplyCount }}</view>
+        <view class="stat-label">累计领用</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的功能 -->
+  <view class="menu-card">
+    <van-cell-group inset>
+      <van-cell
+        title="领用记录"
+        icon="orders-o"
+        is-link
+        bindtap="goMyRecord"
+      />
+      <van-cell
+        wx:if="{{ isAdmin }}"
+        title="管理后台"
+        icon="setting-o"
+        is-link
+        bindtap="goAdmin"
+      />
+      <van-cell
+        title="修改资料"
+        icon="contact"
+        is-link
+        bindtap="goProfile"
+      />
+    </van-cell-group>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-wrap" wx:if="{{ userInfo }}">
+    <van-button
+      block plain type="danger"
+      custom-class="logout-btn"
+      bindtap="logout"
+    >退出登录</van-button>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-text">v{{ version }}</view>
+
+</view>
+
+<van-action-sheet
+  show="{{showAdminActions}}"
+  actions="{{adminActions}}"
+  cancel-text="取消"
+  bind:close="closeAdminActions"
+  bind:cancel="closeAdminActions"
+  bind:select="onSelectAdminAction"
+/>

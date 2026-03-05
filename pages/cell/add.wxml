@@ -1,0 +1,80 @@
+<!--pages/cell/add.wxml-->
+<view class="container">
+  <van-nav-bar title="新增细胞冻存" left-arrow bind:click-left="goBack" />
+
+  <view class="form-card">
+    <van-cell-group inset>
+      <van-field
+        required
+        label="细胞名称"
+        placeholder="例如：HEK293T"
+        value="{{ name }}"
+        bind:change="onFieldChange"
+        data-field="name"
+      />
+      <van-field
+        required
+        label="代数(P)"
+        type="number"
+        placeholder="请输入细胞代数"
+        value="{{ passage }}"
+        bind:change="onFieldChange"
+        data-field="passage"
+      />
+      <van-field
+        required
+        label="冻存数量"
+        type="number"
+        placeholder="请输入本次冻存管数"
+        value="{{ quantity }}"
+        bind:change="onFieldChange"
+        data-field="quantity"
+      />
+      <picker mode="selector" range="{{storageNames}}" bindchange="onStorageChange">
+        <van-field
+          required
+          is-link
+          readonly
+          label="所属设备"
+          placeholder="请选择细胞所属的存储设备"
+          value="{{storageNames[storageIndex]}}"
+        />
+      </picker>
+      <van-field
+        required
+        label="架子号"
+        placeholder="请输入架子号，如 A / 1"
+        value="{{ rack_number }}"
+        bind:change="onFieldChange"
+        data-field="rack_number"
+      />
+      <van-field
+        required
+        label="盒子号"
+        placeholder="请输入盒子号，如 1-1 / 01"
+        value="{{ box_number }}"
+        bind:change="onFieldChange"
+        data-field="box_number"
+      />
+      <van-field
+        label="备注信息"
+        type="textarea"
+        placeholder="选填，如细胞状态、来源等"
+        value="{{ remarks }}"
+        bind:change="onFieldChange"
+        data-field="remarks"
+        autosize
+      />
+    </van-cell-group>
+
+    <view class="btn-wrap">
+      <van-button
+        block
+        type="primary"
+        loading="{{ submitting }}"
+        disabled="{{ submitting }}"
+        bind:click="submit"
+      >确认新增</van-button>
+    </view>
+  </view>
+</view>

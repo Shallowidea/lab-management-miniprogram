@@ -1,0 +1,55 @@
+.container {
+  background: #F0F4FF;
+  min-height: 100vh;
+}
+
+.card {
+  margin: 20rpx 24rpx 40rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 24rpx 0 8rpx;
+  box-shadow: 0 4rpx 20rpx rgba(59,130,246,0.08);
+}
+
+.hint {
+  padding: 0 32rpx 20rpx;
+  font-size: 24rpx;
+  color: #6B7280;
+  line-height: 1.6;
+}
+
+.role-wrap {
+  padding: 20rpx 32rpx 8rpx;
+}
+
+.role-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 16rpx;
+}
+
+.btn-wrap {
+  padding: 24rpx 32rpx 28rpx;
+}
+
+.qr-wrap {
+  padding: 12rpx 32rpx 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.qr-img {
+  width: 420rpx;
+  height: 420rpx;
+  background: #F9FAFB;
+  border-radius: 20rpx;
+}
+
+.qr-text {
+  font-size: 24rpx;
+  color: #6B7280;
+}
+

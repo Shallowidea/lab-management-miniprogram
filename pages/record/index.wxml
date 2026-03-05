@@ -1,0 +1,74 @@
+<!-- pages/record/index.wxml -->
+<view class="container">
+
+  <!-- 顶部切换（管理员可切换查看全部） -->
+  <view wx:if="{{ isAdmin }}" class="toggle-bar">
+    <view
+      class="toggle-btn {{ !showAll ? 'active' : '' }}"
+      bindtap="toggleShowAll"
+    >我的记录</view>
+    <view
+      class="toggle-btn {{ showAll ? 'active' : '' }}"
+      bindtap="toggleShowAll"
+    >全部记录</view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{ !loading && recordList.length === 0 }}" class="empty-wrap">
+    <van-empty description="暂无领用记录" />
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="record-list">
+    <view
+      class="record-card"
+      wx:for="{{ recordList }}"
+      wx:key="_id"
+      bindtap="goDetail"
+      data-id="{{ item._id }}"
+    >
+      <!-- 卡片头 -->
+      <view class="card-header">
+        <view class="applicant-info">
+          <view class="applicant-name">
+            {{ showAll ? item.applicant_name : '我' }}
+          </view>
+          <view class="apply-time">{{ item.timeStr }}</view>
+        </view>
+        <van-tag type="{{ item.status === 'cancelled' ? 'danger' : 'success' }}" size="medium">
+          {{ item.statusText }}
+        </van-tag>
+      </view>
+
+      <!-- 领用物品预览 -->
+      <view class="items-preview">
+        <view
+          class="item-chip"
+          wx:for="{{ item.items }}"
+          wx:for-item="ci"
+          wx:key="reagent_id"
+        >{{ ci.reagent_name }} × {{ ci.qty }}{{ ci.unit }}</view>
+      </view>
+
+      <!-- 用途 -->
+      <view class="purpose-row">
+        <van-icon name="description" size="14px" color="#94A3B8" />
+        <view class="purpose-text">{{ item.purpose }}</view>
+      </view>
+      <view wx:if="{{ item.project }}" class="project-row">
+        <van-icon name="label-o" size="14px" color="#94A3B8" />
+        <view class="project-text">{{ item.project }}</view>
+      </view>
+
+      <!-- 箭头 -->
+      <van-icon name="arrow" size="14px" color="#CBD5E1" class="card-arrow" />
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view wx:if="{{ loading }}" class="load-more">
+    <van-loading size="20px" color="#3B82F6" />
+  </view>
+  <view wx:if="{{ !hasMore && recordList.length > 0 }}" class="no-more">已显示全部</view>
+
+</view>

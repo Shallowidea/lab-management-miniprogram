@@ -1,0 +1,60 @@
+/* 占位图标样式 */
+.icon-placeholder {
+  display: inline-block;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 8rpx;
+  position: relative;
+}
+
+.icon-home {
+  background: linear-gradient(135deg, #3B82F6, #60A5FA);
+}
+
+.icon-home::after {
+  content: '🏠';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24rpx;
+}
+
+.icon-reagent {
+  background: linear-gradient(135deg, #059669, #10B981);
+}
+
+.icon-reagent::after {
+  content: '🧪';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24rpx;
+}
+
+.icon-record {
+  background: linear-gradient(135deg, #DC2626, #EF4444);
+}
+
+.icon-record::after {
+  content: '📋';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24rpx;
+}
+
+.icon-my {
+  background: linear-gradient(135deg, #7C3AED, #A855F7);
+}
+
+.icon-my::after {
+  content: '👤';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24rpx;
+}

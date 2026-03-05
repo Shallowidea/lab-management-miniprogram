@@ -1,0 +1,59 @@
+<!-- pages/record/detail.wxml -->
+<van-toast id="van-toast" />
+<view wx:if="{{ loading }}" class="loading-full">
+  <van-loading size="32px" color="#3B82F6" />
+</view>
+
+<view wx:elif="{{ record }}" class="container">
+
+  <!-- 状态卡片 -->
+  <view class="status-card">
+    <view class="status-icon">{{ record.status === 'cancelled' ? '❌' : '✅' }}</view>
+    <view class="status-text">{{ record.status === 'cancelled' ? '已撤销' : '领用完成' }}</view>
+    <view class="status-time">{{ record.timeStr }}</view>
+  </view>
+
+  <!-- 领用物品 -->
+  <view class="section-card">
+    <view class="section-title">领用物品</view>
+    <view class="item-row" wx:for="{{ record.items }}" wx:key="reagent_id">
+      <view class="item-icon">🧪</view>
+      <view class="item-info">
+        <view class="item-name">{{ item.reagent_name }}</view>
+        <view class="item-spec">{{ item.spec }}</view>
+      </view>
+      <view class="item-qty">{{ item.qty }} {{ item.unit }}</view>
+    </view>
+  </view>
+
+  <!-- 申请信息 -->
+  <view class="section-card">
+    <view class="section-title">申请信息</view>
+    <view class="info-row">
+      <view class="info-label">申请人</view>
+      <view class="info-value">{{ record.applicant_name }}</view>
+    </view>
+    <view class="info-row">
+      <view class="info-label">用途说明</view>
+      <view class="info-value">{{ record.purpose }}</view>
+    </view>
+    <view wx:if="{{ record.project }}" class="info-row">
+      <view class="info-label">实验项目</view>
+      <view class="info-value">{{ record.project }}</view>
+    </view>
+    <view class="info-row">
+      <view class="info-label">领用时间</view>
+      <view class="info-value">{{ record.timeStr }}</view>
+    </view>
+  </view>
+
+</view>
+
+<!-- 底部撤销按钮 -->
+<view wx:if="{{ canCancel }}" class="bottom-bar">
+  <van-button
+    block plain type="danger"
+    custom-class="cancel-btn"
+    bindtap="cancelRecord"
+  >撤销本次领用（仅限当天）</van-button>
+</view>

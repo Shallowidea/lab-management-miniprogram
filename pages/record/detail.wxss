@@ -1,0 +1,57 @@
+/* pages/record/detail.wxss */
+.loading-full { display: flex; justify-content: center; align-items: center; height: 60vh; }
+.container { background: #F0F4FF; min-height: 100vh; padding: 20rpx 24rpx 160rpx; }
+
+/* 状态卡片 */
+.status-card {
+  background: #FFFFFF; border-radius: 24rpx;
+  padding: 48rpx 32rpx; text-align: center;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(59,130,246,0.08);
+}
+.status-icon { font-size: 80rpx; margin-bottom: 16rpx; }
+.status-text { font-size: 36rpx; font-weight: 700; color: #1E293B; margin-bottom: 8rpx; }
+.status-time { font-size: 24rpx; color: #94A3B8; }
+
+/* 内容卡片 */
+.section-card {
+  background: #FFFFFF; border-radius: 24rpx;
+  padding: 32rpx; margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(59,130,246,0.08);
+}
+.section-title {
+  font-size: 28rpx; font-weight: 600; color: #1E293B;
+  margin-bottom: 24rpx; padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F1F5F9;
+}
+
+/* 物品行 */
+.item-row {
+  display: flex; align-items: center; padding: 20rpx 0;
+  border-bottom: 1rpx solid #F8FAFF;
+}
+.item-row:last-child { border-bottom: none; }
+.item-icon { font-size: 40rpx; margin-right: 20rpx; }
+.item-info { flex: 1; }
+.item-name { font-size: 28rpx; font-weight: 500; color: #1E293B; }
+.item-spec { font-size: 22rpx; color: #94A3B8; margin-top: 4rpx; }
+.item-qty { font-size: 28rpx; font-weight: 700; color: #3B82F6; }
+
+/* 信息行 */
+.info-row {
+  display: flex; padding: 16rpx 0;
+  border-bottom: 1rpx solid #F8FAFF;
+}
+.info-row:last-child { border-bottom: none; }
+.info-label { width: 140rpx; font-size: 26rpx; color: #94A3B8; flex-shrink: 0; }
+.info-value { flex: 1; font-size: 26rpx; color: #1E293B; line-height: 1.6; }
+
+/* 底部按钮 */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: #FFFFFF;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.06);
+}
+.cancel-btn { border-radius: 48rpx !important; }

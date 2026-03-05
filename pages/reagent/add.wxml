@@ -1,0 +1,187 @@
+<!--pages/reagent/add.wxml-->
+<view class="add-container">
+  <van-nav-bar title="录入试剂" left-arrow bind:click-left="goBack" />
+  
+  <scroll-view scroll-y class="form-scroll">
+    <view class="form-content">
+      <!-- 基本信息 -->
+      <van-cell-group title="基本信息" inset>
+        <van-field
+          label="试剂名称"
+          placeholder="请输入试剂名称"
+          value="{{name}}"
+          required
+          bind:change="onNameInput"
+        />
+        
+        <!-- 相似试剂选项 -->
+        <van-popup
+          show="{{showSimilar}}"
+          position="bottom"
+          round
+          custom-style="height: 60%"
+        >
+          <view class="similar-popup">
+            <view class="popup-header">
+              <text class="popup-title">相似试剂</text>
+              <van-icon name="cross" size="24px" catch:tap="closeSimilarPopup" />
+            </view>
+            <scroll-view scroll-y class="similar-list">
+              <view
+                wx:for="{{similarReagents}}"
+                wx:key="_id"
+                class="similar-item"
+                bind:tap="selectSimilarReagent"
+                data-reagent="{{item}}"
+              >
+                <view class="similar-name">{{item.name}}</view>
+                <view class="similar-info">{{item.spec}} · {{item.brand}}</view>
+              </view>
+              <view wx:if="{{similarReagents.length === 0}}" class="no-similar">
+                暂无相似试剂
+              </view>
+            </scroll-view>
+          </view>
+        </van-popup>
+        
+        <picker 
+          mode="selector" 
+          range="{{categories}}" 
+          value="{{categoryIndex}}"
+          bind:change="onCategoryChange"
+        >
+          <van-cell 
+            title="分类" 
+            value="{{category || '请选择分类'}}" 
+            is-link 
+            required
+          />
+        </picker>
+        
+        <van-field
+          label="规格"
+          placeholder="如：100ml、50μg等"
+          value="{{spec}}"
+          bind:change="onSpecInput"
+        />
+        
+        <van-field
+          label="品牌"
+          placeholder="请输入品牌"
+          value="{{brand}}"
+          bind:change="onBrandInput"
+        />
+        
+        <van-field
+          label="货号"
+          placeholder="请输入货号"
+          value="{{catalog_no}}"
+          bind:change="onCatalogInput"
+        />
+        
+        <van-field
+          label="存放位置"
+          placeholder="如：冰箱A-1、常温柜B-3等"
+          value="{{location}}"
+          bind:change="onLocationInput"
+        />
+      </van-cell-group>
+
+      <!-- 库存信息 -->
+      <van-cell-group title="库存信息" inset>
+        <van-field
+          label="当前库存"
+          placeholder="请输入库存数量"
+          value="{{stock}}"
+          type="number"
+          required
+          bind:change="onStockInput"
+        />
+        
+        <picker 
+          mode="selector" 
+          range="{{units}}" 
+          value="{{unitIndex}}"
+          bind:change="onUnitChange"
+        >
+          <van-cell 
+            title="单位" 
+            value="{{unit}}" 
+            is-link 
+          />
+        </picker>
+        
+        <van-field
+          label="预警库存"
+          placeholder="低于此数量时预警"
+          value="{{warning_stock}}"
+          type="number"
+          bind:change="onWarningStockInput"
+        />
+      </van-cell-group>
+
+      <!-- 其他信息 -->
+      <van-cell-group title="其他信息" inset>
+        <picker 
+          mode="date" 
+          value="{{expire_date}}"
+          bind:change="onDateChange"
+        >
+          <van-cell 
+            title="有效期" 
+            value="{{expire_date || '请选择日期'}}" 
+            is-link 
+          />
+        </picker>
+        
+        <van-cell title="危险品">
+          <van-switch 
+            checked="{{is_hazardous}}" 
+            bind:change="onHazardousChange" 
+            slot="right-icon"
+          />
+        </van-cell>
+        
+        <!-- 图片上传 -->
+        <van-cell title="试剂图片">
+          <view slot="right-icon" class="image-upload">
+            <view wx:if="{{!pic}}" class="upload-btn" bind:tap="uploadImage">
+              <van-icon name="photograph" size="40rpx" />
+              <text>上传图片</text>
+            </view>
+            <view wx:else class="image-preview">
+              <image src="{{pic}}" mode="aspectFill" />
+              <view class="remove-btn" bind:tap="removeImage">
+                <van-icon name="cross" size="24rpx" color="white" />
+              </view>
+            </view>
+          </view>
+        </van-cell>
+        
+        <van-field
+          label="备注"
+          placeholder="其他说明信息"
+          value="{{note}}"
+          type="textarea"
+          autosize
+          bind:change="onNoteInput"
+        />
+        />
+      </van-cell-group>
+    </view>
+  </scroll-view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-actions">
+    <van-button size="large" bind:click="reset">重置</van-button>
+    <van-button 
+      type="primary" 
+      size="large" 
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bind:click="submit"
+    >
+      保存
+    </van-button>
+  </view>
+</view>

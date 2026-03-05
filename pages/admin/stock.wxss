@@ -1,0 +1,34 @@
+/* pages/admin/stock.wxss */
+.container { background: #F0F4FF; min-height: 100vh; padding: 20rpx 24rpx 160rpx; }
+.reagent-info-card {
+  background: #EFF6FF; border-radius: 20rpx;
+  padding: 28rpx 32rpx; margin-bottom: 20rpx;
+  border-left: 6rpx solid #3B82F6;
+}
+.ri-name { font-size: 30rpx; font-weight: 600; color: #1E293B; margin-bottom: 8rpx; }
+.ri-meta { font-size: 24rpx; color: #64748B; }
+.section-card {
+  background: #FFFFFF; border-radius: 24rpx;
+  padding: 28rpx; margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(59,130,246,0.08);
+}
+.form-section-title {
+  font-size: 26rpx; font-weight: 600; color: #94A3B8;
+  margin-bottom: 16rpx; text-transform: uppercase;
+  letter-spacing: 2rpx;
+}
+.form-item {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+}
+.form-label { font-size: 28rpx; color: #1E293B; }
+.required-label::before { content: '*'; color: #EF4444; margin-right: 4rpx; }
+.submit-wrap { padding: 8rpx 0; }
+.submit-btn {
+  border-radius: 48rpx !important;
+  background: linear-gradient(135deg, #3B82F6, #60A5FA) !important;
+  border: none !important;
+  font-size: 30rpx !important;
+  font-weight: 600 !important;
+}

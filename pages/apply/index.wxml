@@ -1,0 +1,101 @@
+<!-- pages/apply/index.wxml -->
+<van-toast id="van-toast" />
+
+<view class="container">
+
+  <!-- 空状态 -->
+  <view wx:if="{{ cartList.length === 0 }}" class="empty-wrap">
+    <van-empty description="申请清单为空">
+      <van-button
+        round type="primary"
+        custom-class="empty-btn"
+        bindtap="goReagent"
+      >去浏览试剂</van-button>
+    </van-empty>
+  </view>
+
+  <block wx:else>
+
+    <!-- 清单列表 -->
+    <view class="section-card">
+      <view class="card-header">
+        <view class="card-title">📋 申请清单</view>
+        <view class="clear-btn" bindtap="clearCart">清空</view>
+      </view>
+
+      <view class="cart-item" wx:for="{{ cartList }}" wx:key="reagent_id">
+        <view class="item-info">
+          <view class="item-name">{{ item.reagent_name }}</view>
+          <view class="item-spec">{{ item.spec }} · 库存剩余 {{ item.stock }}{{ item.unit }}</view>
+        </view>
+        <view class="item-right">
+          <van-stepper
+            value="{{ item.qty }}"
+            min="1"
+            max="{{ item.stock }}"
+            data-index="{{ index }}"
+            bind:change="onItemQtyChange"
+            button-size="24px"
+            input-width="56px"
+          />
+          <view class="item-unit">{{ item.unit }}</view>
+          <view class="item-delete" bindtap="removeItem" data-index="{{ index }}">
+            <van-icon name="delete-o" size="18px" color="#EF4444" />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 填写申请信息 -->
+    <view class="section-card">
+      <view class="card-title">📝 申请信息</view>
+
+      <view class="form-item required">
+        <view class="form-label">用途说明</view>
+        <van-field
+          value="{{ purpose }}"
+          type="textarea"
+          placeholder="请简要说明本次领用的用途（必填）"
+          autosize
+          bind:change="onPurposeInput"
+          border="{{ false }}"
+          custom-class="form-textarea"
+        />
+      </view>
+
+      <view class="form-divider"></view>
+
+      <view class="form-item">
+        <view class="form-label">实验项目</view>
+        <van-field
+          value="{{ project }}"
+          placeholder="所属实验项目名称（选填）"
+          bind:change="onProjectInput"
+          border="{{ false }}"
+          custom-class="form-input"
+        />
+      </view>
+    </view>
+
+    <!-- 汇总 -->
+    <view class="summary-card">
+      <view class="summary-row">
+        <view class="summary-label">共 {{ cartList.length }} 种试剂</view>
+      </view>
+    </view>
+
+  </block>
+
+</view>
+
+<!-- 底部提交按钮 -->
+<view wx:if="{{ cartList.length > 0 }}" class="bottom-bar">
+  <van-button
+    block
+    type="primary"
+    loading="{{ submitting }}"
+    loading-text="提交中..."
+    custom-class="submit-btn"
+    bindtap="submit"
+  >确认领用</van-button>
+</view>

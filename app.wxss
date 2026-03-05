@@ -1,0 +1,102 @@
+/* app.wxss - 全局样式 */
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft Yahei', sans-serif;
+  background-color: #F0F4FF;
+  color: #1E293B;
+}
+
+page, view, image, input {
+  box-sizing: border-box;
+}
+
+/* 通用卡片 */
+.card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(59, 130, 246, 0.08);
+  margin: 0 24rpx 20rpx;
+  padding: 32rpx;
+}
+
+/* 卡片顶部蓝色装饰线 */
+.card::before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4rpx;
+  border-radius: 24rpx 24rpx 0 0;
+  background: linear-gradient(90deg, #3B82F6 0%, #60A5FA 100%);
+}
+
+/* 主按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+  color: #FFFFFF;
+  border-radius: 48rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(59, 130, 246, 0.3);
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  background: #EFF6FF;
+  color: #3B82F6;
+  border-radius: 48rpx;
+  border: 2rpx solid #BFDBFE;
+}
+
+/* 状态标签 */
+.tag-pending  { background: #FEF9C3; color: #A16207; }
+.tag-approved { background: #DCFCE7; color: #166534; }
+.tag-rejected { background: #FEE2E2; color: #991B1B; }
+.tag-done     { background: #F1F5F9; color: #64748B; }
+
+/* 危化品标签 */
+.tag-hazard {
+  background: #FEF2F2;
+  color: #DC2626;
+  border: 1rpx solid #FECACA;
+}
+
+/* 页面内容区（防止底部被TabBar遮挡）*/
+.page-content {
+  padding-bottom: 120rpx;
+}
+
+/* 空状态容器 */
+.empty-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+/* 分割线 */
+.divider {
+  height: 1rpx;
+  background: #F1F5F9;
+  margin: 0 32rpx;
+}
+
+/* 角标 */
+.badge {
+  position: absolute;
+  top: -8rpx; right: -8rpx;
+  min-width: 36rpx; height: 36rpx;
+  line-height: 36rpx;
+  padding: 0 8rpx;
+  color: #fff;
+  font-size: 20rpx;
+  text-align: center;
+  background: #EF4444;
+  border: 2rpx solid #fff;
+  border-radius: 18rpx;
+}
+
+/* 库存预警颜色 */
+.stock-normal  { color: #16A34A; }
+.stock-warning { color: #D97706; }
+.stock-danger  { color: #DC2626; }

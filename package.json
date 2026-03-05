@@ -1,0 +1,8 @@
+{
+  "name": "lab-reagent",
+  "version": "1.0.0",
+  "description": "实验室试剂耗材管理小程序",
+  "dependencies": {
+    "@vant/weapp": "^1.11.7"
+  }
+}

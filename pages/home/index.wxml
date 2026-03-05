@@ -1,0 +1,98 @@
+<!-- pages/home/index.wxml -->
+<view class="container">
+
+  <!-- 顶部用户欢迎区 -->
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <view class="welcome-row">
+        <view class="welcome-text">
+          <view class="lab-name">实验室试剂管理</view>
+          <view class="welcome-sub">欢迎，{{userInfo.real_name || userInfo.nick || '成员'}}</view>
+        </view>
+        <view class="header-icons">
+          <view class="cart-btn" bindtap="goApply">
+            <van-icon name="cart-o" size="24px" color="#fff" />
+            <view wx:if="{{cartCount > 0}}" class="cart-badge">{{cartCount}}</view>
+          </view>
+          <view wx:if="{{isAdmin}}" class="admin-btn" bindtap="goAdmin">
+            <van-icon name="setting-o" size="22px" color="#fff" />
+          </view>
+        </view>
+      </view>
+
+      <!-- 统计卡片 -->
+      <view class="stats-row">
+        <view class="stat-card" bindtap="goReagent">
+          <view class="stat-num">{{totalReagents}}</view>
+          <view class="stat-label">试剂种类</view>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-card" bindtap="goRecord">
+          <view class="stat-num">{{myApplyCount}}</view>
+          <view class="stat-label">我的领用</view>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-card" bindtap="goWarning">
+          <view class="stat-num {{warningList.length > 0 ? 'warn-num' : ''}}">{{warningList.length}}</view>
+          <view class="stat-label">库存预警</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="section-title">快捷入口</view>
+  <view class="quick-grid">
+    <view class="quick-item" bindtap="goReagent">
+      <view class="quick-icon blue">🔬</view>
+      <view class="quick-label">浏览试剂</view>
+    </view>
+    <view class="quick-item" bindtap="goApply">
+      <view class="quick-icon green">📋</view>
+      <view class="quick-label">申请清单</view>
+    </view>
+    <view class="quick-item" bindtap="goRecord">
+      <view class="quick-icon purple">📦</view>
+      <view class="quick-label">领用记录</view>
+    </view>
+    <view wx:if="{{isAdmin}}" class="quick-item" bindtap="goAdmin">
+      <view class="quick-icon orange">⚙️</view>
+      <view class="quick-label">管理后台</view>
+    </view>
+  </view>
+
+  <!-- 库存预警 -->
+  <view wx:if="{{warningList.length > 0}}" class="section">
+    <view class="section-header">
+      <view class="section-title-text">⚠️ 库存预警</view>
+      <view wx:if="{{isAdmin}}" class="section-more" bindtap="goAdmin">查看全部 ›</view>
+    </view>
+    <view class="warning-list">
+      <view
+        class="warning-item"
+        wx:for="{{warningList}}"
+        wx:key="_id"
+        bindtap="goWarningDetail"
+        data-id="{{item._id}}"
+      >
+        <view class="warning-left">
+          <view class="warning-name">{{item.name}}</view>
+          <view class="warning-spec">{{item.spec}} · {{item.location || '未设置位置'}}</view>
+        </view>
+        <view class="warning-right">
+          <view class="warning-stock {{item.stock <= 0 ? 'stock-danger' : 'stock-warning'}}">
+            {{item.stock <= 0 ? '已耗尽' : item.stock + item.unit}}
+          </view>
+          <view class="warning-tip">预警值: {{item.warning_stock}}{{item.unit}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <van-loading size="24px" color="#3B82F6">加载中...</van-loading>
+  </view>
+
+</view>

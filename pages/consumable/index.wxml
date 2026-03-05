@@ -1,0 +1,142 @@
+<!-- pages/reagent/index.wxml -->
+<van-toast id="van-toast" />
+
+<view class="page">
+  <!-- 搜索栏 -->
+  <view class="search-wrap">
+    <van-search
+      value="{{ keyword }}"
+      placeholder="搜索耗材名称"
+      bind:search="onSearch"
+      bind:clear="onSearchClear"
+      background="#F0F4FF"
+      shape="round"
+    />
+  </view>
+
+  <!-- 主体：左侧分类 + 右侧列表 -->
+  <view class="main-body">
+    <!-- 左侧分类 -->
+    <scroll-view class="sidebar" scroll-y>
+      <van-sidebar activeKey="{{ currentCategoryIndex }}" bind:change="onCategoryChange">
+        <van-sidebar-item
+          wx:for="{{ categories }}"
+          wx:key="*this"
+          title="{{ item }}"
+        />
+      </van-sidebar>
+    </scroll-view>
+
+    <!-- 右侧列表 -->
+    <scroll-view
+      class="reagent-list"
+      scroll-y
+      bindscrolltolower="onReachBottom"
+    >
+      <!-- 空状态 -->
+      <view wx:if="{{ !loading && reagentList.length === 0 }}" class="empty-wrap">
+        <van-empty description="暂无试剂" />
+      </view>
+
+      <!-- 试剂卡片 -->
+      <view
+        class="reagent-card"
+        wx:for="{{ reagentList }}"
+        wx:key="_id"
+      >
+        <view class="card-main" bindtap="goDetail" data-id="{{ item._id }}">
+          <!-- 图片 -->
+          <view class="reagent-img-wrap">
+            <image
+              wx:if="{{ item.pic && !item.imageError }}"
+              class="reagent-img"
+              src="{{ item.pic }}"
+              mode="aspectFill"
+              lazy-load
+              bind:error="onImageError"
+              data-index="{{ index }}"
+            />
+            <view wx:else class="reagent-img-placeholder">
+              <text class="placeholder-icon">🧪</text>
+            </view>
+            <!-- 危化品标记 -->
+            <view wx:if="{{ item.is_hazardous }}" class="hazard-tag">危化品</view>
+          </view>
+
+          <!-- 信息 -->
+          <view class="reagent-info">
+            <view class="reagent-name">{{ item.name }}</view>
+            <view class="reagent-spec">{{ item.spec }} · {{ item.brand || '未知品牌' }}</view>
+            <view class="reagent-location">📍 {{ item.location || '未设置位置' }}</view>
+            <!-- 库存 -->
+            <view class="stock-row">
+              <view class="stock-text {{ item.stock <= 0 ? 'stock-danger' : (item.stock <= item.warning_stock ? 'stock-warning' : 'stock-normal') }}">
+                {{ item.stock <= 0 ? '已耗尽' : '余 ' + item.stock + item.unit }}
+              </view>
+              <van-tag wx:if="{{ item.catalog_no }}" plain type="primary" size="mini">{{ item.catalog_no }}</van-tag>
+            </view>
+          </view>
+        </view>
+
+        <!-- 加入清单按钮 -->
+        <view
+          class="add-btn {{ item.stock <= 0 ? 'add-btn-disabled' : '' }}"
+          bindtap="showAddCart"
+          data-item="{{ item }}"
+        >
+          <van-icon name="plus" size="16px" color="{{ item.stock <= 0 ? '#CBD5E1' : '#fff' }}" />
+        </view>
+      </view>
+
+      <!-- 加载更多 -->
+      <view wx:if="{{ loading }}" class="load-more">
+        <van-loading size="20px" color="#3B82F6" />
+      </view>
+      <view wx:if="{{ !hasMore && reagentList.length > 0 }}" class="no-more">已显示全部</view>
+    </scroll-view>
+  </view>
+</view>
+
+<!-- 购物车浮动按钮 -->
+<view wx:if="{{ cartCount > 0 }}" class="cart-float" bindtap="goCart">
+  <van-icon name="cart-o" size="28px" color="#fff" />
+  <view class="cart-float-badge">{{ cartCount }}</view>
+  <view class="cart-float-text">去申请</view>
+</view>
+
+<!-- 管理员录入按钮 -->
+<view wx:if="{{ isAdmin }}" class="add-float" bindtap="goAdd">
+  <van-icon name="plus" size="32px" color="#fff" />
+</view>
+
+<!-- SKU 弹窗：选择数量 -->
+<van-popup
+  show="{{ showSku }}"
+  position="bottom"
+  round
+  bind:close="onSkuClose"
+>
+  <view wx:if="{{ skuReagent }}" class="sku-popup">
+    <view class="sku-header">
+      <view class="sku-name">{{ skuReagent.name }}</view>
+      <view class="sku-spec">{{ skuReagent.spec }} · 库存: {{ skuReagent.stock }}{{ skuReagent.unit }}</view>
+    </view>
+    <view class="sku-qty-row">
+      <view class="sku-qty-label">申请数量</view>
+      <van-stepper
+        value="{{ skuQty }}"
+        min="1"
+        max="{{ skuReagent.stock }}"
+        bind:change="onQtyChange"
+        button-size="28px"
+        input-width="60px"
+      />
+    </view>
+    <view class="sku-unit-tip">单位：{{ skuReagent.unit }}</view>
+    <view class="sku-footer">
+      <van-button block type="primary" custom-class="sku-confirm-btn" bindtap="confirmAddCart">
+        加入申请清单
+      </van-button>
+    </view>
+  </view>
+</van-popup>

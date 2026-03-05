@@ -1,0 +1,27 @@
+<!-- pages/admin/stock-log.wxml -->
+<view class="container">
+  <view wx:if="{{ !loading && logs.length === 0 }}" class="empty-wrap">
+    <van-empty description="暂无库存变动记录" />
+  </view>
+  <view class="log-list">
+    <view class="log-item" wx:for="{{ logs }}" wx:key="_id">
+      <view class="log-left">
+        <view class="log-type {{ item.typeClass }}">{{ item.typeText }}</view>
+        <view class="log-qty {{ item.qty > 0 ? 'qty-plus' : 'qty-minus' }}">
+          {{ item.qty > 0 ? '+' : '' }}{{ item.qty }}
+        </view>
+      </view>
+      <view class="log-center">
+        <view class="log-name">{{ item.reagent_name }}</view>
+        <view class="log-stock-change">{{ item.before_stock }} → {{ item.after_stock }}</view>
+        <view wx:if="{{ item.note }}" class="log-note">{{ item.note }}</view>
+      </view>
+      <view class="log-right">
+        <view class="log-operator">{{ item.operator_name }}</view>
+        <view class="log-time">{{ item.timeStr }}</view>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{ loading }}" class="load-more"><van-loading size="20px" color="#3B82F6" /></view>
+  <view wx:if="{{ !hasMore && logs.length > 0 }}" class="no-more">已显示全部</view>
+</view>

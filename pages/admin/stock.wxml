@@ -1,0 +1,176 @@
+<!-- pages/admin/stock.wxml -->
+<van-toast id="van-toast" />
+
+<!-- 入库模式 -->
+<view wx:if="{{ mode === 'in' }}" class="container">
+  <view wx:if="{{ reagent }}" class="reagent-info-card">
+    <view class="ri-name">{{ reagent.name }}</view>
+    <view class="ri-meta">{{ reagent.spec }} · 当前库存: {{ reagent.stock }}{{ reagent.unit }}</view>
+  </view>
+  <view class="section-card">
+    <view class="form-item">
+      <view class="form-label required-label">入库数量（{{ reagent.unit }}）</view>
+      <van-stepper value="{{ inQty }}" min="1" max="9999" bind:change="onInQtyChange" input-width="80px" button-size="32px" />
+    </view>
+    <van-field label="备注" value="{{ stockNote }}" placeholder="入库来源、批次等（选填）" bind:input="onStockNoteInput" />
+  </view>
+  <view class="submit-wrap">
+    <van-button block type="primary" loading="{{ submitting }}" custom-class="submit-btn" bindtap="submit">确认入库</van-button>
+  </view>
+</view>
+
+<!-- 库存调整模式 -->
+<view wx:elif="{{ mode === 'adjust' }}" class="container">
+  <view wx:if="{{ reagent }}" class="reagent-info-card">
+    <view class="ri-name">{{ reagent.name }}</view>
+    <view class="ri-meta">当前库存: {{ reagent.stock }}{{ reagent.unit }}</view>
+  </view>
+  <view class="section-card">
+    <view class="form-item">
+      <view class="form-label required-label">调整为（{{ reagent.unit }}）</view>
+      <van-field value="{{ adjustStock }}" type="number" placeholder="输入新的库存数量" bind:input="onAdjustChange" />
+    </view>
+    <van-field label="备注" value="{{ stockNote }}" placeholder="调整原因（选填）" bind:input="onStockNoteInput" />
+  </view>
+  <view class="submit-wrap">
+    <van-button block type="primary" loading="{{ submitting }}" custom-class="submit-btn" bindtap="submit">确认调整</van-button>
+  </view>
+</view>
+
+<!-- 新增/编辑模式 -->
+<view wx:else class="container">
+  <view class="section-card">
+    <view class="form-section-title">基本信息</view>
+
+    <van-cell-group inset>
+      <van-field
+        label="试剂名称"
+        value="{{ form.name }}"
+        placeholder="请输入试剂/耗材名称（必填）"
+        required
+        data-field="name"
+        bind:input="onInput"
+      />
+      <van-cell title="分类" value="{{ form.category }}" is-link bindtap="openCategoryPicker" />
+      <van-field
+        label="规格"
+        value="{{ form.spec }}"
+        placeholder="如：500mL、1盒/100支"
+        data-field="spec"
+        bind:input="onInput"
+      />
+      <van-field
+        label="品牌/厂家"
+        value="{{ form.brand }}"
+        placeholder="品牌或厂家名称"
+        data-field="brand"
+        bind:input="onInput"
+      />
+      <van-field
+        label="货号"
+        value="{{ form.catalog_no }}"
+        placeholder="产品货号/编号"
+        data-field="catalog_no"
+        bind:input="onInput"
+      />
+    </van-cell-group>
+  </view>
+
+  <view class="section-card">
+    <view class="form-section-title">库存信息</view>
+    <van-cell-group inset>
+      <van-field
+        label="初始库存"
+        value="{{ form.stock }}"
+        type="number"
+        placeholder="请输入初始库存数量"
+        data-field="stock"
+        bind:input="onInput"
+      />
+      <van-cell title="单位" value="{{ form.unit }}" is-link bindtap="openUnitPicker" />
+      <van-field
+        label="预警库存"
+        value="{{ form.warning_stock }}"
+        type="number"
+        placeholder="低于此值时预警"
+        data-field="warning_stock"
+        bind:input="onInput"
+      />
+      <van-field
+        label="存放位置"
+        value="{{ form.location }}"
+        placeholder="如：-20°C冰箱A层第2格"
+        data-field="location"
+        bind:input="onInput"
+      />
+      <van-field
+        label="有效期"
+        value="{{ form.expire_date }}"
+        placeholder="如：2026-12"
+        data-field="expire_date"
+        bind:input="onInput"
+      />
+    </van-cell-group>
+  </view>
+
+  <view class="section-card">
+    <view class="form-section-title">其他</view>
+    <van-cell-group inset>
+      <van-cell title="危险化学品">
+        <van-switch slot="right-icon" checked="{{ form.is_hazardous }}" size="20px" bind:change="onHazardousChange" />
+      </van-cell>
+      <!-- 图片上传 -->
+      <van-cell title="试剂图片">
+        <view slot="right-icon" class="image-upload">
+          <view wx:if="{{!form.pic}}" class="upload-btn" bind:tap="uploadImage">
+            <van-icon name="photograph" size="40rpx" />
+            <text>上传图片</text>
+          </view>
+          <view wx:else class="image-preview">
+            <image src="{{form.pic}}" mode="aspectFill" />
+            <view class="remove-btn" bind:tap="removeImage">
+              <van-icon name="cross" size="24rpx" color="white" />
+            </view>
+          </view>
+        </view>
+      </van-cell>
+      <van-field
+        label="备注"
+        value="{{ form.note }}"
+        type="textarea"
+        placeholder="补充说明（选填）"
+        autosize
+        data-field="note"
+        bind:input="onInput"
+      />
+    </van-cell-group>
+  </view>
+
+  <view class="submit-wrap">
+    <van-button block type="primary" loading="{{ submitting }}" custom-class="submit-btn" bindtap="submit">
+      {{ mode === 'edit' ? '保存修改' : '添加试剂' }}
+    </van-button>
+  </view>
+</view>
+
+<!-- 分类选择器 -->
+<van-popup show="{{ showCategoryPicker }}" position="bottom" round bind:close="onCategoryCancel">
+  <van-picker
+    show-toolbar
+    title="选择分类"
+    columns="{{ categories }}"
+    bind:confirm="onCategoryConfirm"
+    bind:cancel="onCategoryCancel"
+  />
+</van-popup>
+
+<!-- 单位选择器 -->
+<van-popup show="{{ showUnitPicker }}" position="bottom" round bind:close="onUnitCancel">
+  <van-picker
+    show-toolbar
+    title="选择单位"
+    columns="{{ units }}"
+    bind:confirm="onUnitConfirm"
+    bind:cancel="onUnitCancel"
+  />
+</van-popup>

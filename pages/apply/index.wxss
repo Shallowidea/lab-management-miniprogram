@@ -1,0 +1,97 @@
+/* pages/apply/index.wxss */
+.container {
+  background: #F0F4FF;
+  min-height: 100vh;
+  padding: 20rpx 24rpx 160rpx;
+}
+.empty-wrap {
+  padding-top: 160rpx;
+}
+.empty-btn {
+  margin-top: 32rpx;
+  border-radius: 48rpx !important;
+}
+
+/* 卡片 */
+.section-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(59,130,246,0.08);
+}
+.card-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 24rpx;
+}
+.card-header .card-title { margin-bottom: 0; }
+.clear-btn {
+  font-size: 24rpx; color: #EF4444;
+}
+
+/* 清单项 */
+.cart-item {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F8FAFF;
+}
+.cart-item:last-child { border-bottom: none; }
+.item-info { flex: 1; padding-right: 20rpx; }
+.item-name { font-size: 28rpx; font-weight: 500; color: #1E293B; }
+.item-spec { font-size: 22rpx; color: #94A3B8; margin-top: 6rpx; }
+.item-right {
+  display: flex; align-items: center; gap: 12rpx;
+  flex-shrink: 0;
+}
+.item-unit { font-size: 22rpx; color: #64748B; }
+.item-delete { padding: 8rpx; }
+
+/* 表单 */
+.form-item { padding: 8rpx 0; }
+.form-item.required .form-label::before {
+  content: '*'; color: #EF4444; margin-right: 4rpx;
+}
+.form-label {
+  font-size: 26rpx; color: #64748B;
+  margin-bottom: 8rpx;
+}
+.form-divider { height: 1rpx; background: #F8FAFF; margin: 16rpx 0; }
+.form-textarea { background: #F8FAFF; border-radius: 12rpx; }
+.form-input {}
+
+/* 汇总 */
+.summary-card {
+  background: #EFF6FF;
+  border-radius: 20rpx;
+  padding: 24rpx 32rpx;
+  margin-bottom: 20rpx;
+}
+.summary-row {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.summary-label { font-size: 26rpx; color: #3B82F6; font-weight: 500; }
+
+/* 底部按钮 */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: #FFFFFF;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.06);
+}
+.submit-btn {
+  border-radius: 48rpx !important;
+  background: linear-gradient(135deg, #3B82F6, #60A5FA) !important;
+  border: none !important;
+  font-size: 30rpx !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8rpx 24rpx rgba(59,130,246,0.3) !important;
+}

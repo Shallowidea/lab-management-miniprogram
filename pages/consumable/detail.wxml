@@ -1,0 +1,140 @@
+<!-- pages/reagent/detail.wxml -->
+<van-toast id="van-toast" />
+
+<view wx:if="{{ loading }}" class="loading-full">
+  <van-loading size="32px" color="#3B82F6">加载中...</van-loading>
+</view>
+
+<view wx:elif="{{ reagent }}" class="container">
+
+  <!-- 试剂图片 -->
+  <view class="img-section">
+    <image
+      wx:if="{{ reagent.pic && !imageError }}"
+      class="reagent-img"
+      src="{{ reagent.pic }}"
+      mode="aspectFill"
+      bind:error="onImageError"
+    />
+    <view wx:else class="img-placeholder">
+      <text class="placeholder-icon">🧪</text>
+    </view>
+    <!-- 危化品标记 -->
+    <view wx:if="{{ reagent.is_hazardous }}" class="hazard-banner">
+      ⚠️ 危险化学品，请规范操作
+    </view>
+  </view>
+
+  <!-- 基本信息卡片 -->
+  <view class="info-card">
+    <view class="reagent-name-row">
+      <view class="reagent-name">{{ reagent.name }}</view>
+      <van-tag wx:if="{{ reagent.is_hazardous }}" type="danger" size="medium">危化品</van-tag>
+    </view>
+    <view class="reagent-category">
+      <van-tag type="primary" plain size="medium">{{ reagent.category }}</van-tag>
+    </view>
+
+    <!-- 详细字段 -->
+    <view class="field-list">
+      <view class="field-item" wx:if="{{ reagent.spec }}">
+        <view class="field-label">规格</view>
+        <view class="field-value">{{ reagent.spec }}</view>
+      </view>
+      <view class="field-item" wx:if="{{ reagent.brand }}">
+        <view class="field-label">品牌/厂家</view>
+        <view class="field-value">{{ reagent.brand }}</view>
+      </view>
+      <view class="field-item" wx:if="{{ reagent.catalog_no }}">
+        <view class="field-label">货号</view>
+        <view class="field-value mono">{{ reagent.catalog_no }}</view>
+      </view>
+      <view class="field-item">
+        <view class="field-label">存放位置</view>
+        <view class="field-value {{ reagent.location ? '' : 'field-empty' }}">
+          📍 {{ reagent.location || '未设置' }}
+        </view>
+      </view>
+      <view class="field-item" wx:if="{{ reagent.expire_date }}">
+        <view class="field-label">有效期</view>
+        <view class="field-value">{{ reagent.expire_date }}</view>
+      </view>
+      <view wx:if="{{ reagent.note }}" class="field-item">
+        <view class="field-label">备注</view>
+        <view class="field-value">{{ reagent.note }}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 库存卡片 -->
+  <view class="stock-card">
+    <view class="stock-header">
+      <view class="stock-title">库存状态</view>
+      <view
+        class="stock-num {{ reagent.stock <= 0 ? 'stock-danger' : (reagent.stock <= reagent.warning_stock ? 'stock-warning' : 'stock-normal') }}"
+      >
+        {{ reagent.stock <= 0 ? '已耗尽' : reagent.stock + ' ' + reagent.unit }}
+      </view>
+    </view>
+    <view class="stock-sub">
+      预警值: {{ reagent.warning_stock }}{{ reagent.unit }} ·
+      单位: {{ reagent.unit }}
+    </view>
+
+    <!-- 申请数量 -->
+    <view wx:if="{{ reagent.stock > 0 }}" class="qty-row">
+      <view class="qty-label">申请数量</view>
+      <van-stepper
+        value="{{ qty }}"
+        min="1"
+        max="{{ reagent.stock }}"
+        bind:change="onQtyChange"
+        button-size="28px"
+        input-width="70px"
+      />
+      <view class="qty-unit">{{ reagent.unit }}</view>
+    </view>
+  </view>
+
+  <!-- 库存日志（管理员可展开） -->
+  <view wx:if="{{ showLogs }}" class="logs-card">
+    <view class="logs-title">近期库存变动</view>
+    <view class="log-item" wx:for="{{ stockLogs }}" wx:key="_id">
+      <view class="log-type {{ item.type === 'in' ? 'log-in' : (item.type === 'out' ? 'log-out' : 'log-adjust') }}">
+        {{ item.type === 'in' ? '入库' : (item.type === 'out' ? '出库' : '调整') }}
+      </view>
+      <view class="log-detail">
+        <view class="log-qty {{ item.qty > 0 ? 'log-in' : 'log-out' }}">
+          {{ item.qty > 0 ? '+' : '' }}{{ item.qty }}{{ reagent.unit }}
+        </view>
+        <view class="log-stock">{{ item.before_stock }} → {{ item.after_stock }}</view>
+      </view>
+      <view class="log-meta">
+        <view class="log-operator">{{ item.operator_name }}</view>
+        <view class="log-time">{{ item.log_time }}</view>
+      </view>
+    </view>
+    <view wx:if="{{ stockLogs.length === 0 }}" class="log-empty">暂无记录</view>
+  </view>
+
+</view>
+
+<!-- 底部操作栏 -->
+<view wx:if="{{ reagent && !loading }}" class="bottom-bar">
+  <view class="bar-left">
+    <!-- 管理员功能 -->
+    <view wx:if="{{ isAdmin }}" class="bar-btn-ghost" bindtap="toggleLogs">
+      {{ showLogs ? '收起日志' : '库存日志' }}
+    </view>
+    <view wx:if="{{ isAdmin }}" class="bar-btn-ghost" bindtap="goEdit">编辑</view>
+  </view>
+  <view class="bar-right">
+    <view class="bar-btn-secondary" bindtap="addToCart">
+      {{ inCart ? '再次加入' : '加入清单' }}
+    </view>
+    <view
+      class="bar-btn-primary {{ reagent.stock <= 0 ? 'btn-disabled' : '' }}"
+      bindtap="applyNow"
+    >立即申请</view>
+  </view>
+</view>

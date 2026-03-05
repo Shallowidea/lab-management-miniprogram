@@ -1,0 +1,118 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/home/index",
+    "pages/reagent/index",
+    "pages/reagent/detail",
+    "pages/reagent/add",
+    "pages/consumable/index",
+    "pages/cell/index",
+    "pages/cell/add",
+    "pages/cell/detail",
+    "pages/apply/index",
+    "pages/record/index",
+    "pages/record/detail",
+    "pages/admin/index",
+    "pages/admin/stock",
+    "pages/admin/stock-log",
+    "pages/admin/users",
+    "pages/admin/user-create",
+    "pages/my/index",
+    "pages/my/profile"
+  ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#3B82F6",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/reagent/index",
+        "text": "试剂库",
+        "iconPath": "images/tab/reagent.png",
+        "selectedIconPath": "images/tab/reagent-active.png"
+      },
+      {
+        "pagePath": "pages/consumable/index",
+        "text": "耗材库",
+        "iconPath": "images/tab/reagent.png",
+        "selectedIconPath": "images/tab/reagent-active.png"
+      },
+      {
+        "pagePath": "pages/cell/index",
+        "text": "细胞库",
+        "iconPath": "images/tab/record.png",
+        "selectedIconPath": "images/tab/record-active.png"
+      },
+      {
+        "pagePath": "pages/my/index",
+        "text": "我的",
+        "iconPath": "images/tab/my.png",
+        "selectedIconPath": "images/tab/my-active.png"
+      }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#3B82F6",
+    "navigationBarTitleText": "实验室管理",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F0F4FF"
+  },
+  "usingComponents": {
+    "van-button": "@vant/weapp/button/index",
+    "van-cell": "@vant/weapp/cell/index",
+    "van-cell-group": "@vant/weapp/cell-group/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-image": "@vant/weapp/image/index",
+    "van-loading": "@vant/weapp/loading/index",
+    "van-navbar": "@vant/weapp/nav-bar/index",
+    "van-popup": "@vant/weapp/popup/index",
+    "van-toast": "@vant/weapp/toast/index",
+    "van-dialog": "@vant/weapp/dialog/index",
+    "van-field": "@vant/weapp/field/index",
+    "van-sidebar": "@vant/weapp/sidebar/index",
+    "van-sidebar-item": "@vant/weapp/sidebar-item/index",
+    "van-tag": "@vant/weapp/tag/index",
+    "van-stepper": "@vant/weapp/stepper/index",
+    "van-empty": "@vant/weapp/empty/index",
+    "van-search": "@vant/weapp/search/index",
+    "van-tab": "@vant/weapp/tab/index",
+    "van-tabs": "@vant/weapp/tabs/index",
+    "van-notice-bar": "@vant/weapp/notice-bar/index",
+    "van-collapse": "@vant/weapp/collapse/index",
+    "van-collapse-item": "@vant/weapp/collapse-item/index",
+    "van-picker": "@vant/weapp/picker/index",
+    "van-radio": "@vant/weapp/radio/index",
+    "van-radio-group": "@vant/weapp/radio-group/index",
+    "van-submit-bar": "@vant/weapp/submit-bar/index",
+    "van-swipe-cell": "@vant/weapp/swipe-cell/index",
+    "van-switch": "@vant/weapp/switch/index",
+    "van-uploader": "@vant/weapp/uploader/index",
+    "van-divider": "@vant/weapp/divider/index",
+    "van-action-sheet": "@vant/weapp/action-sheet/index",
+    "van-grid": "@vant/weapp/grid/index",
+    "van-grid-item": "@vant/weapp/grid-item/index",
+    "van-count-down": "@vant/weapp/count-down/index"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于定位实验室位置"
+    }
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "requestDomain": [
+    "https://at.alicdn.com"
+  ],
+  "downloadDomain": [
+    "https://at.alicdn.com"
+  ]
+}

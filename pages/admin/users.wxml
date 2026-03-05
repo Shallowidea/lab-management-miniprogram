@@ -1,0 +1,39 @@
+<!-- pages/admin/users.wxml -->
+<view class="container">
+  <van-nav-bar title="成员管理" left-arrow right-text="新增成员" bind:click-left="goBack" bind:click-right="goCreateUser" />
+  
+  <scroll-view scroll-y class="user-list">
+    <view
+      wx:for="{{userList}}"
+      wx:key="_id"
+      class="user-item"
+      bindtap="openRoleActions"
+      data-id="{{item._id}}"
+      data-role="{{item.role}}"
+      data-name="{{item.real_name || item.nick || '未知用户'}}"
+    >
+      <view class="user-info">
+        <view class="user-name">{{item.real_name || item.nick || '未知用户'}}</view>
+        <view class="user-meta">
+          <text>{{item.phone || '无手机号'}}</text>
+          <text wx:if="{{item.department}}" class="department"> · {{item.department}}</text>
+        </view>
+      </view>
+      <view class="user-role">
+        <van-tag color="{{item.role === 'admin' ? '#3B82F6' : '#10B981'}}">
+          {{item.role === 'admin' ? '管理员' : '普通成员'}}
+        </van-tag>
+      </view>
+    </view>
+    
+    <view wx:if="{{userList.length === 0 && !loading}}" class="empty">
+      <van-empty description="暂无成员" />
+    </view>
+  </scroll-view>
+  
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <van-loading size="24px" color="#3B82F6">加载中...</van-loading>
+  </view>
+</view>
+
+

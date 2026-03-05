@@ -1,0 +1,163 @@
+/* pages/reagent/detail.wxss */
+.loading-full {
+  display: flex; justify-content: center; align-items: center;
+  height: 60vh;
+}
+.container {
+  background: #F0F4FF;
+  padding-bottom: 160rpx;
+}
+
+/* 图片区域 */
+.img-section {
+  position: relative;
+  width: 100%;
+  height: 480rpx;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+.reagent-img { width: 100%; height: 100%; }
+.img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #EFF6FF, #F0F4FF);
+}
+.placeholder-icon { font-size: 120rpx; }
+.hazard-banner {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: rgba(220,38,38,0.9);
+  color: #fff; font-size: 24rpx;
+  text-align: center; padding: 12rpx;
+}
+
+/* 信息卡片 */
+.info-card {
+  background: #FFFFFF;
+  margin: 20rpx 24rpx 0;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(59,130,246,0.08);
+}
+.reagent-name-row {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+.reagent-name {
+  font-size: 36rpx; font-weight: 700; color: #1E293B;
+  flex: 1; line-height: 1.4; padding-right: 16rpx;
+}
+.reagent-category { margin-bottom: 24rpx; }
+
+/* 字段列表 */
+.field-list { border-top: 1rpx solid #F1F5F9; padding-top: 24rpx; }
+.field-item {
+  display: flex; align-items: flex-start;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F8FAFF;
+}
+.field-item:last-child { border-bottom: none; }
+.field-label {
+  width: 140rpx; flex-shrink: 0;
+  font-size: 26rpx; color: #94A3B8;
+}
+.field-value {
+  flex: 1; font-size: 26rpx; color: #1E293B;
+}
+.field-empty { color: #CBD5E1; }
+.mono { font-family: monospace; }
+
+/* 库存卡片 */
+.stock-card {
+  background: #FFFFFF;
+  margin: 20rpx 24rpx 0;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(59,130,246,0.08);
+}
+.stock-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+.stock-title { font-size: 30rpx; font-weight: 600; color: #1E293B; }
+.stock-num { font-size: 36rpx; font-weight: 700; }
+.stock-normal  { color: #16A34A; }
+.stock-warning { color: #D97706; }
+.stock-danger  { color: #DC2626; }
+.stock-sub { font-size: 22rpx; color: #94A3B8; margin-bottom: 28rpx; }
+.qty-row {
+  display: flex; align-items: center;
+  background: #F8FAFF; border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+}
+.qty-label { flex: 1; font-size: 28rpx; color: #1E293B; }
+.qty-unit { font-size: 24rpx; color: #64748B; margin-left: 16rpx; }
+
+/* 日志卡片 */
+.logs-card {
+  background: #FFFFFF;
+  margin: 20rpx 24rpx 0;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(59,130,246,0.08);
+}
+.logs-title { font-size: 28rpx; font-weight: 600; color: #1E293B; margin-bottom: 20rpx; }
+.log-item {
+  display: flex; align-items: center;
+  padding: 16rpx 0; border-bottom: 1rpx solid #F8FAFF;
+  gap: 16rpx;
+}
+.log-type {
+  font-size: 22rpx; font-weight: 600;
+  padding: 6rpx 16rpx; border-radius: 20rpx;
+  flex-shrink: 0;
+}
+.log-in     { background: #DCFCE7; color: #166534; }
+.log-out    { background: #FEE2E2; color: #991B1B; }
+.log-adjust { background: #FEF9C3; color: #A16207; }
+.log-detail { flex: 1; }
+.log-qty { font-size: 26rpx; font-weight: 700; }
+.log-stock { font-size: 20rpx; color: #94A3B8; margin-top: 4rpx; }
+.log-meta { text-align: right; }
+.log-operator { font-size: 22rpx; color: #64748B; }
+.log-time { font-size: 20rpx; color: #CBD5E1; margin-top: 4rpx; }
+.log-empty { text-align: center; font-size: 24rpx; color: #CBD5E1; padding: 32rpx; }
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: #FFFFFF;
+  padding: 20rpx 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.08);
+}
+.bar-left { display: flex; gap: 16rpx; }
+.bar-right { display: flex; gap: 16rpx; }
+.bar-btn-ghost {
+  font-size: 26rpx; color: #3B82F6;
+  padding: 16rpx 24rpx;
+  border: 1rpx solid #BFDBFE;
+  border-radius: 40rpx;
+}
+.bar-btn-secondary {
+  font-size: 28rpx; color: #3B82F6;
+  padding: 16rpx 32rpx;
+  background: #EFF6FF;
+  border-radius: 40rpx;
+  font-weight: 500;
+}
+.bar-btn-primary {
+  font-size: 28rpx; color: #FFFFFF;
+  padding: 16rpx 40rpx;
+  background: linear-gradient(135deg, #3B82F6, #60A5FA);
+  border-radius: 40rpx;
+  font-weight: 600;
+  box-shadow: 0 4rpx 16rpx rgba(59,130,246,0.3);
+}
+.btn-disabled {
+  background: #E2E8F0 !important;
+  color: #94A3B8 !important;
+  box-shadow: none !important;
+}

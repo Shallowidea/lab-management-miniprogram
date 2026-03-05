@@ -1,0 +1,67 @@
+<!-- pages/admin/index.wxml -->
+<view class="container">
+
+  <!-- 管理功能入口 -->
+  <view class="section-card">
+    <view class="section-title">管理功能</view>
+    <view class="menu-grid">
+      <view class="menu-item" bindtap="goAddReagent">
+        <view class="menu-icon add-icon">➕</view>
+        <view class="menu-label">新增试剂</view>
+      </view>
+      <view class="menu-item" bindtap="goAllStock">
+        <view class="menu-icon stock-icon">📊</view>
+        <view class="menu-label">库存日志</view>
+      </view>
+      <view class="menu-item" bindtap="goUsers">
+        <view class="menu-icon user-icon">👥</view>
+        <view class="menu-label">成员管理</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 库存预警 -->
+  <view class="section-card">
+    <view class="section-header">
+      <view class="section-title-text">
+        ⚠️ 库存预警
+        <view wx:if="{{ warningCount > 0 }}" class="badge-num">{{ warningCount }}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{ loading }}" class="loading-wrap">
+      <van-loading size="20px" color="#3B82F6" />
+    </view>
+
+    <view wx:elif="{{ warningList.length === 0 }}" class="all-ok">
+      <text class="ok-icon">✅</text>
+      <text class="ok-text">所有试剂库存充足</text>
+    </view>
+
+    <view wx:else>
+      <view
+        class="warning-item"
+        wx:for="{{ warningList }}"
+        wx:key="_id"
+      >
+        <view class="warning-info" bindtap="goDetail" data-id="{{ item._id }}">
+          <view class="warning-name">{{ item.name }}</view>
+          <view class="warning-meta">
+            {{ item.spec }} · {{ item.category }} · {{ item.location || '未设置位置' }}
+          </view>
+          <view class="warning-stock-row">
+            <view class="current-stock {{ item.stock <= 0 ? 'stock-danger' : 'stock-warning' }}">
+              当前: {{ item.stock <= 0 ? '已耗尽' : item.stock + item.unit }}
+            </view>
+            <view class="warning-line">预警值: {{ item.warning_stock }}{{ item.unit }}</view>
+          </view>
+        </view>
+        <view class="stock-in-btn" bindtap="goStockIn" data-id="{{ item._id }}">
+          <van-icon name="plus" size="16px" color="#3B82F6" />
+          <view class="stock-in-text">入库</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

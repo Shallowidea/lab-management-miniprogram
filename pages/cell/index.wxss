@@ -1,0 +1,81 @@
+/* pages/cell/index.wxss */
+.container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.loading-wrap, .empty-wrap {
+  margin-top: 100rpx;
+}
+
+.cell-group {
+  margin-bottom: 20rpx;
+}
+
+.group-title {
+  padding: 10rpx 32rpx;
+  font-size: 28rpx;
+  color: #999;
+  background-color: #f7f8fa;
+}
+
+.cell-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 32rpx;
+  background-color: #fff;
+  border-bottom: 1rpx solid #ebedf0;
+}
+
+.cell-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cell-name {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.cell-meta {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.cell-stock {
+  display: flex;
+  align-items: baseline;
+  margin-left: 20rpx;
+}
+
+.stock-num {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #3B82F6;
+}
+
+.stock-unit {
+  font-size: 24rpx;
+  color: #666;
+  margin-left: 8rpx;
+}
+
+/* Floating Action Button for adding new cell */
+.fab-add {
+  position: fixed;
+  right: 40rpx;
+  bottom: 160rpx;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background-color: #07c160;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}

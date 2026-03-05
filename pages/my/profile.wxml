@@ -1,0 +1,49 @@
+<!-- pages/my/profile.wxml -->
+<van-toast id="van-toast" />
+<view class="container">
+  <view class="section-card">
+    <view class="profile-header">
+      <button
+        class="profile-avatar-btn"
+        open-type="chooseAvatar"
+        bind:chooseavatar="onChooseAvatar"
+      >
+        <image class="profile-avatar" src="{{ avatarPreview || userAvatar || '../../images/default-avatar.svg' }}" mode="aspectFill" />
+      </button>
+      <view class="profile-nickname-wrap">
+        <input
+          class="weui-input nickname-native-input"
+          type="nickname"
+          name="nickname"
+          placeholder="请输入昵称"
+          value="{{ nick }}"
+          bindinput="onNickNameNativeInput"
+        />
+      </view>
+    </view>
+
+    <van-cell-group inset>
+      <van-field
+        label="真实姓名"
+        value="{{ real_name }}"
+        placeholder="方便管理员识别（推荐填写）"
+        bind:change="onRealNameInput"
+      />
+      <van-field
+        label="手机号"
+        value="{{ phone }}"
+        placeholder="请输入手机号"
+        bind:change="onPhoneInput"
+      />
+      <van-field
+        label="部门"
+        value="{{ department }}"
+        placeholder="请输入所属部门"
+        bind:change="onDepartmentInput"
+      />
+    </van-cell-group>
+  </view>
+  <view class="submit-wrap">
+    <van-button block type="primary" loading="{{ submitting }}" custom-class="save-btn" bindtap="save">保存</van-button>
+  </view>
+</view>

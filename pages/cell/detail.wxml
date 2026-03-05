@@ -1,0 +1,89 @@
+<!--pages/cell/detail.wxml-->
+<view class="container">
+  <van-nav-bar title="细胞详情" left-arrow bind:click-left="goBack" />
+
+  <block wx:if="{{loading}}">
+    <view class="loading-wrap">
+      <van-loading size="24px" color="#3B82F6">加载中...</van-loading>
+    </view>
+  </block>
+
+  <block wx:elif="{{cell}}">
+    <!-- 细胞信息卡片 -->
+    <view class="card info-card">
+      <view class="info-header">
+        <view class="info-name">{{cell.name}}</view>
+        <view class="info-passage">P{{cell.passage}}</view>
+      </view>
+      <view class="info-stock">
+        <text class="stock-label">当前库存:</text>
+        <text class="stock-value">{{cell.quantity}}</text>
+        <text class="stock-unit">管</text>
+      </view>
+      <van-cell-group inset>
+        <van-cell title="冻存位置" value="{{cell.position}}" />
+        <van-cell title="创建人" value="{{cell.creator_name}}" />
+        <van-cell title="创建时间" value="{{createTimeStr}}" />
+        <van-cell title="备注" value="{{cell.remarks || '无'}}" />
+      </van-cell-group>
+    </view>
+
+    <!-- 操作日志 -->
+    <view class="card log-card">
+      <view class="card-title">操作日志</view>
+      <block wx:if="{{cell.logs && cell.logs.length > 0}}">
+        <view wx:for="{{cell.logs}}" wx:key="_id" class="log-item">
+          <view class="log-main">
+            <view class="log-type {{item.type}}">{{item.type === 'thaw' ? '复苏' : '冻存'}}</view>
+            <view class="log-info">
+              <text class="log-user">{{item.operator_name}}</text>
+              <text>x {{item.quantity}} 管</text>
+            </view>
+          </view>
+          <view class="log-time">{{item.timeStr}}</view>
+        </view>
+      </block>
+      <view wx:else class="log-empty">
+        <van-empty description="暂无操作记录" />
+      </view>
+    </view>
+  </block>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <van-button type="warning" round block bind:click="showActionPopup" data-type="thaw">复苏 (出库)</van-button>
+    <van-button type="primary" round block bind:click="showActionPopup" data-type="freeze">冻存 (入库)</van-button>
+  </view>
+
+  <!-- 出入库操作弹窗 -->
+  <van-popup show="{{showPopup}}" position="bottom" custom-style="height: 50%;" bind:close="closeActionPopup">
+    <view class="popup-container">
+      <view class="popup-title">{{popupTitle}}</view>
+      <van-field
+        label="数量"
+        type="number"
+        placeholder="请输入操作管数"
+        value="{{actionQuantity}}"
+        bind:change="onQuantityChange"
+        focus
+      />
+      <van-field
+        label="备注"
+        type="textarea"
+        placeholder="选填"
+        value="{{actionRemarks}}"
+        bind:change="onRemarksChange"
+        autosize
+      />
+      <view class="popup-btn-wrap">
+        <van-button
+          block
+          type="{{actionType === 'thaw' ? 'warning' : 'primary'}}"
+          loading="{{submitting}}"
+          disabled="{{submitting}}"
+          bind:click="submitAction"
+        >确认{{popupTitle}}</van-button>
+      </view>
+    </view>
+  </van-popup>
+</view>

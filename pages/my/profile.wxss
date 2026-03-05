@@ -1,0 +1,34 @@
+/* pages/my/profile.wxss */
+.container { background: #F0F4FF; min-height: 100vh; padding: 32rpx 24rpx; }
+.section-card { background: #FFFFFF; border-radius: 24rpx; overflow: hidden; margin-bottom: 32rpx; box-shadow: 0 4rpx 20rpx rgba(59,130,246,0.08); }
+.submit-wrap {}
+.profile-header {
+  padding: 40rpx 32rpx 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.profile-avatar-btn {
+  width: 136rpx;
+  height: 136rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: 68rpx;
+  background: transparent;
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+}
+.profile-avatar-btn::after { border: none; }
+.profile-avatar { width: 136rpx; height: 136rpx; border-radius: 68rpx; }
+.profile-nickname-wrap {
+  width: 100%;
+  margin-top: 24rpx;
+  padding: 0 16rpx;
+}
+.nickname-native-input { width: 100%; font-size: 32rpx; color: #111827; text-align: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 8rpx; }
+.save-btn {
+  border-radius: 48rpx !important;
+  background: linear-gradient(135deg, #3B82F6, #60A5FA) !important;
+  border: none !important;
+  font-size: 30rpx !important; font-weight: 600 !important;
+}

@@ -1,0 +1,89 @@
+/* pages/record/index.wxss */
+.container {
+  background: #F0F4FF;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* 切换栏 */
+.toggle-bar {
+  display: flex;
+  background: #FFFFFF;
+  padding: 16rpx 32rpx;
+  gap: 16rpx;
+  margin-bottom: 8rpx;
+}
+.toggle-btn {
+  flex: 1; text-align: center;
+  font-size: 28rpx; color: #94A3B8;
+  padding: 16rpx;
+  border-radius: 40rpx;
+  font-weight: 500;
+}
+.toggle-btn.active {
+  background: #EFF6FF;
+  color: #3B82F6;
+  font-weight: 600;
+}
+
+/* 空状态 */
+.empty-wrap { padding: 120rpx 0; }
+
+/* 记录列表 */
+.record-list { padding: 16rpx 24rpx; }
+
+/* 记录卡片 */
+.record-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 28rpx 32rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(59,130,246,0.08);
+  position: relative;
+}
+
+/* 卡片头 */
+.card-header {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+.applicant-name {
+  font-size: 28rpx; font-weight: 600; color: #1E293B;
+}
+.apply-time {
+  font-size: 22rpx; color: #94A3B8; margin-top: 4rpx;
+}
+
+/* 物品预览 */
+.items-preview {
+  display: flex; flex-wrap: wrap; gap: 10rpx;
+  margin-bottom: 16rpx;
+}
+.item-chip {
+  background: #F0F4FF;
+  color: #3B82F6;
+  font-size: 22rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+/* 用途/项目 */
+.purpose-row, .project-row {
+  display: flex; align-items: flex-start; gap: 8rpx;
+  margin-bottom: 8rpx;
+}
+.purpose-text, .project-text {
+  font-size: 24rpx; color: #64748B;
+  flex: 1; line-height: 1.5;
+}
+
+.card-arrow {
+  position: absolute;
+  right: 24rpx; top: 50%;
+  transform: translateY(-50%);
+}
+
+/* 加载 */
+.load-more { display: flex; justify-content: center; padding: 32rpx; }
+.no-more { text-align: center; font-size: 22rpx; color: #CBD5E1; padding: 24rpx; }

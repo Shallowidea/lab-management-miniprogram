@@ -1,0 +1,245 @@
+/* pages/reagent/index.wxss */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #F0F4FF;
+}
+
+/* 搜索栏 */
+.search-wrap {
+  padding: 16rpx 16rpx 8rpx;
+  background: #F0F4FF;
+  flex-shrink: 0;
+}
+
+/* 主体布局 */
+.main-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 左侧分类 */
+.sidebar {
+  width: 160rpx;
+  height: 100%;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+.sidebar .van-sidebar { width: 160rpx; }
+
+/* 右侧列表 */
+.reagent-list {
+  flex: 1;
+  height: 100%;
+  padding: 12rpx;
+  overflow-y: auto;
+}
+
+/* 试剂卡片 */
+.reagent-card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(59,130,246,0.08);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+.card-main {
+  flex: 1;
+  display: flex;
+  padding: 20rpx;
+  align-items: flex-start;
+}
+
+/* 试剂图片 */
+.reagent-img-wrap {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  background: #F8FAFF;
+}
+.reagent-img {
+  width: 100%; height: 100%;
+}
+.reagent-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.placeholder-icon { font-size: 48rpx; }
+.hazard-tag {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(220,38,38,0.85);
+  color: #fff;
+  font-size: 18rpx;
+  text-align: center;
+  padding: 4rpx;
+}
+
+/* 试剂信息 */
+.reagent-info {
+  flex: 1;
+  padding-left: 16rpx;
+}
+.reagent-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1E293B;
+  line-height: 1.4;
+  margin-bottom: 6rpx;
+}
+.reagent-spec {
+  font-size: 22rpx;
+  color: #64748B;
+  margin-bottom: 6rpx;
+}
+.reagent-location {
+  font-size: 22rpx;
+  color: #94A3B8;
+  margin-bottom: 8rpx;
+}
+.stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.stock-text {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+.stock-normal  { color: #16A34A; }
+.stock-warning { color: #D97706; }
+.stock-danger  { color: #DC2626; }
+
+/* 加入按钮 */
+.add-btn {
+  width: 64rpx;
+  height: 64rpx;
+  background: linear-gradient(135deg, #3B82F6, #60A5FA);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 12rpx rgba(59,130,246,0.3);
+}
+.add-btn-disabled {
+  background: #F1F5F9;
+  box-shadow: none;
+}
+
+/* 购物车浮动按钮 */
+.cart-float {
+  position: fixed;
+  bottom: 160rpx;
+  right: 32rpx;
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #1D4ED8, #3B82F6);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(59,130,246,0.4);
+  z-index: 999;
+}
+.cart-float-badge {
+  position: absolute;
+  top: 4rpx; right: 4rpx;
+  min-width: 32rpx; height: 32rpx;
+  line-height: 32rpx;
+  background: #EF4444;
+  color: #fff;
+  font-size: 18rpx;
+  border-radius: 16rpx;
+  text-align: center;
+  padding: 0 6rpx;
+  border: 2rpx solid #fff;
+}
+.cart-float-text {
+  font-size: 20rpx;
+  color: #fff;
+  margin-top: 4rpx;
+}
+
+/* 管理员录入按钮 */
+.add-float {
+  position: fixed;
+  bottom: 300rpx;
+  right: 32rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: linear-gradient(135deg, #059669, #10B981);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(16,185,129,0.4);
+  z-index: 998;
+}
+
+/* 加载更多 */
+.load-more {
+  display: flex;
+  justify-content: center;
+  padding: 32rpx;
+}
+.no-more {
+  text-align: center;
+  font-size: 22rpx;
+  color: #CBD5E1;
+  padding: 24rpx;
+}
+.empty-wrap {
+  padding: 80rpx 0;
+}
+
+/* SKU弹窗 */
+.sku-popup {
+  padding: 40rpx 32rpx 60rpx;
+}
+.sku-header { margin-bottom: 40rpx; }
+.sku-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 8rpx;
+}
+.sku-spec {
+  font-size: 24rpx;
+  color: #64748B;
+}
+.sku-qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+.sku-qty-label {
+  font-size: 28rpx;
+  color: #1E293B;
+  font-weight: 500;
+}
+.sku-unit-tip {
+  font-size: 22rpx;
+  color: #94A3B8;
+  margin-bottom: 40rpx;
+}
+.sku-footer {}
+.sku-confirm-btn {
+  border-radius: 48rpx !important;
+  background: linear-gradient(135deg, #3B82F6, #60A5FA) !important;
+  border: none !important;
+}

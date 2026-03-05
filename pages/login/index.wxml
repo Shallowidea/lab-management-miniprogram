@@ -1,0 +1,85 @@
+<!--pages/login/index.wxml-->
+<view class="login-container">
+  <view class="header">
+    <view class="logo">🧪</view>
+    <view class="title">实验室试剂管理</view>
+    <view class="subtitle">欢迎使用实验室试剂耗材管理系统</view>
+  </view>
+
+  <view class="form-section">
+    <!-- 已注册用户：一键登录 -->
+    <view wx:if="{{isExistingUser}}" class="existing-user-card">
+      <view class="avatar-block">
+        <image
+          class="avatar-large"
+          src="{{existingUser.avatarUrl || '../../images/default-avatar.svg'}}"
+          mode="aspectFill"
+        />
+      </view>
+      <view class="existing-text-main">
+        欢迎回来，{{existingUser.real_name || existingUser.nick || '实验室成员'}}
+      </view>
+      <view class="existing-text-sub">
+        已使用当前微信完成注册，点击下方按钮即可登录
+      </view>
+      <view class="submit-section">
+        <van-button
+          type="primary"
+          size="large"
+          loading="{{submitting}}"
+          disabled="{{submitting}}"
+          bind:click="quickLogin"
+        >一键登录</van-button>
+      </view>
+    </view>
+
+    <!-- 新用户：注册表单 -->
+    <form wx:else bindsubmit="submitRegister">
+      <!-- 头像昵称 -->
+      <view class="auth-section">
+        <view class="section-title">1. 选择头像和昵称</view>
+        <view class="auth-block">
+          <button class="avatar-btn-large" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+            <image class="avatar-large" src="{{avatarPreview || '../../images/default-avatar.svg'}}" />
+          </button>
+          <input
+            name="nickname"
+            type="nickname"
+            class="nickname-input"
+            placeholder="点击输入昵称"
+            value="{{nickname}}"
+            bindinput="onNicknameInput"
+          />
+        </view>
+      </view>
+
+      <!-- 邀请码/注册密码 -->
+      <view class="input-section">
+        <view class="section-title">2. 输入邀请码或注册密码</view>
+        <van-field
+          required
+          clearable
+          placeholder="请输入邀请码或注册密码"
+          value="{{inviteOrRegCode}}"
+          bind:change="onCodeInput"
+          maxlength="20"
+        />
+      </view>
+
+      <!-- 提交按钮 -->
+      <view class="submit-section">
+        <van-button
+          type="primary"
+          size="large"
+          loading="{{submitting}}"
+          disabled="{{submitting}}"
+          form-type="submit"
+        >注册并登录</van-button>
+      </view>
+    </form>
+  </view>
+
+  <view class="footer">
+    <text class="tip">首次使用将自动注册；昵称/头像由您主动填写</text>
+  </view>
+</view>

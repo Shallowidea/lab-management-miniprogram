@@ -1,0 +1,70 @@
+/* pages/admin/index.wxss */
+.badge-num {
+  display: inline-block; background: #EF4444; color: #fff;
+  font-size: 20rpx; border-radius: 20rpx; padding: 2rpx 12rpx;
+  margin-left: 8rpx; vertical-align: middle;
+}
+.container {
+  background: #F0F4FF; min-height: 100vh;
+  padding: 20rpx 24rpx 40rpx;
+}
+.section-card {
+  background: #FFFFFF; border-radius: 24rpx;
+  padding: 32rpx; margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(59,130,246,0.08);
+}
+.section-title {
+  font-size: 28rpx; font-weight: 600; color: #1E293B;
+  margin-bottom: 28rpx;
+}
+.section-header { margin-bottom: 20rpx; }
+.section-title-text { font-size: 28rpx; font-weight: 600; color: #1E293B; }
+
+/* 菜单网格 */
+.menu-grid { display: flex; gap: 24rpx; }
+.menu-item {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; padding: 28rpx 0;
+  background: #F8FAFF; border-radius: 20rpx;
+}
+.menu-icon {
+  font-size: 48rpx; margin-bottom: 12rpx;
+  width: 88rpx; height: 88rpx;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 24rpx;
+}
+.add-icon   { background: #EFF6FF; }
+.stock-icon { background: #F0FDF4; }
+.user-icon  { background: #FAF5FF; }
+.menu-label { font-size: 24rpx; color: #475569; }
+
+/* 预警列表 */
+.loading-wrap { display: flex; justify-content: center; padding: 40rpx; }
+.all-ok {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12rpx; padding: 40rpx;
+}
+.ok-icon { font-size: 36rpx; }
+.ok-text { font-size: 26rpx; color: #16A34A; }
+
+.warning-item {
+  display: flex; align-items: center;
+  padding: 24rpx 0; border-bottom: 1rpx solid #F8FAFF;
+}
+.warning-item:last-child { border-bottom: none; }
+.warning-info { flex: 1; padding-right: 20rpx; }
+.warning-name { font-size: 28rpx; font-weight: 600; color: #1E293B; margin-bottom: 6rpx; }
+.warning-meta { font-size: 22rpx; color: #94A3B8; margin-bottom: 8rpx; }
+.warning-stock-row { display: flex; align-items: center; gap: 16rpx; }
+.current-stock { font-size: 24rpx; font-weight: 600; }
+.stock-danger  { color: #DC2626; }
+.stock-warning { color: #D97706; }
+.warning-line { font-size: 22rpx; color: #CBD5E1; }
+
+.stock-in-btn {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 6rpx; padding: 16rpx 24rpx;
+  background: #EFF6FF; border-radius: 16rpx;
+  flex-shrink: 0;
+}
+.stock-in-text { font-size: 22rpx; color: #3B82F6; }

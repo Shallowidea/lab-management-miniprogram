@@ -1,0 +1,46 @@
+<!--pages/cell/index.wxml-->
+<view class="container">
+  <van-tree-select
+    items="{{ storages }}"
+    main-active-index="{{ mainActiveIndex }}"
+    active-id="{{ activeId }}"
+    bind:click-nav="onClickNav"
+    height="100vh"
+  >
+    <view slot="content">
+      <view wx:if="{{loading}}" class="loading-wrap">
+        <van-loading size="24px" color="#3B82F6">加载中...</van-loading>
+      </view>
+      <block wx:elif="{{groupedCells.length > 0}}">
+        <view wx:for="{{groupedCells}}" wx:key="group_name" class="cell-group">
+          <view class="group-title">架-盒: {{item.group_name}}</view>
+          <view
+            wx:for="{{item.cells}}"
+            wx:for-item="cell"
+            wx:key="_id"
+            class="cell-item"
+            bind:tap="goDetail"
+            data-id="{{cell._id}}"
+          >
+            <view class="cell-info">
+              <view class="cell-name">{{cell.name}} (P{{cell.passage}})</view>
+              <view class="cell-meta">位置: {{cell.position}}</view>
+            </view>
+            <view class="cell-stock">
+              <text class="stock-num">{{cell.quantity}}</text>
+              <text class="stock-unit">管</text>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="empty-wrap">
+        <van-empty description="该设备下暂无细胞记录" />
+      </view>
+    </view>
+  </van-tree-select>
+
+  <!-- 管理员悬浮新增按钮 -->
+  <view wx:if="{{isAdmin}}" class="fab-add" bindtap="goAddCell">
+    <van-icon name="plus" size="24px" color="white" />
+  </view>
+</view>
